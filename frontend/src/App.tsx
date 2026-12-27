@@ -12,16 +12,20 @@ import { FynticBackground } from './components/FynticBackground';
 import { RollText } from './components/RollText';
 import { AnimatedUploadButton } from './components/AnimatedUploadButton';
 import type { ButtonUploadState } from './components/AnimatedUploadButton';
+import { FeatureNavMenu } from './components/FeatureNavMenu';
+import { FinancialExtractorPage } from './components/FinancialExtractorPage';
 import { API_BASE } from './config';
 
-type PageType = 'home' | 'process' | 'documents';
+type PageType = 'home' | 'process' | 'documents' | 'financial';
 
 export const App: React.FC = () => {
   const [activePage, setActivePage] = useState<PageType>(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash === 'process' || hash === 'documents') return hash;
+    if (hash === 'process' || hash === 'documents' || hash === 'financial') return hash;
     return 'home';
   });
+  const [isFeatureMenuOpen, setIsFeatureMenuOpen] = useState<boolean>(false);
+  const [financialFilesCount, setFinancialFilesCount] = useState<number>(0);
 
   const [files, setFiles] = useState<FileRecord[]>([]);
   const [stagedFiles, setStagedFiles] = useState<File[]>([]);
@@ -47,7 +51,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'process' || hash === 'documents' || hash === 'home') {
+      if (hash === 'process' || hash === 'documents' || hash === 'home' || hash === 'financial') {
         setActivePage(hash as PageType);
       }
     };
@@ -107,6 +111,14 @@ export const App: React.FC = () => {
   // Initial fetch on mount
   useEffect(() => {
     fetchFiles();
+    fetch(`${API_BASE}/api/financial/files`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.files)) {
+          setFinancialFilesCount(data.files.length);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const fetchFiles = async () => {
@@ -508,32 +520,55 @@ export const App: React.FC = () => {
 
         {/* Center Pill Navigation (Image 2 Inspiration: Home, Process, Show Documents) */}
         <nav className="nav-pill-container">
-          <button
-            type="button"
-            onClick={() => navigateTo('home')}
-            className={`nav-pill-item ${activePage === 'home' ? 'active' : ''}`}
-          >
-            Home
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateTo('process')}
-            className={`nav-pill-item ${activePage === 'process' ? 'active' : ''}`}
-          >
-            Process
-            {totalFiles > 0 && <span className="nav-counter">{totalFiles}</span>}
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateTo('documents')}
-            className={`nav-pill-item ${activePage === 'documents' ? 'active' : ''}`}
-          >
-            Show Documents
-            {convertedFiles.length > 0 && <span className="nav-counter">{convertedFiles.length}</span>}
-          </button>
+          {activePage === 'financial' ? (
+            <>
+              <button
+                type="button"
+                onClick={() => navigateTo('financial')}
+                className="nav-pill-item active"
+              >
+                Financial Extractor
+                {financialFilesCount > 0 && <span className="nav-counter">{financialFilesCount}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('home')}
+                className="nav-pill-item"
+              >
+                Traxcn Text Removal
+                {totalFiles > 0 && <span className="nav-counter">{totalFiles}</span>}
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => navigateTo('home')}
+                className={`nav-pill-item ${activePage === 'home' ? 'active' : ''}`}
+              >
+                Home
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('process')}
+                className={`nav-pill-item ${activePage === 'process' ? 'active' : ''}`}
+              >
+                Process
+                {totalFiles > 0 && <span className="nav-counter">{totalFiles}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('documents')}
+                className={`nav-pill-item ${activePage === 'documents' ? 'active' : ''}`}
+              >
+                Show Documents
+                {convertedFiles.length > 0 && <span className="nav-counter">{convertedFiles.length}</span>}
+              </button>
+            </>
+          )}
         </nav>
 
-        {/* Right Action: Modern Live Date & Time Display */}
+        {/* Right Action: Modern Live Date & Time Display + Right-Side Feature Navigation Menu */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div className="header-datetime-pill" title="Live System Time">
             <div className="datetime-pulse-indicator">
@@ -545,6 +580,16 @@ export const App: React.FC = () => {
             <span className="datetime-divider">•</span>
             <span className="datetime-time">{formattedTime}</span>
           </div>
+
+          <FeatureNavMenu
+            isOpen={isFeatureMenuOpen}
+            onToggle={() => setIsFeatureMenuOpen((prev) => !prev)}
+            onClose={() => setIsFeatureMenuOpen(false)}
+            activeFeature={activePage === 'financial' ? 'financial' : 'traxcn'}
+            onSelectFeature={(feature) => navigateTo(feature === 'financial' ? 'financial' : 'home')}
+            financialCount={financialFilesCount}
+            traxcnCount={totalFiles}
+          />
         </div>
       </header>
 
@@ -1113,6 +1158,11 @@ export const App: React.FC = () => {
             </div>
           )}
         </section>
+      )}
+
+      {/* PAGE D: FINANCIAL EXTRACTOR (Independent Module) */}
+      {activePage === 'financial' && (
+        <FinancialExtractorPage onFilesCountChange={setFinancialFilesCount} />
       )}
 
       {/* QA Validation Modal */}
