@@ -2897,3 +2897,424 @@ body {
     min-width: 220px;
   }
 }
+
+/* ============================================================================
+ * Figures Extractor Module Styles
+ * ============================================================================ */
+.feature-card-icon.figures {
+  background: linear-gradient(135deg, #7c3aed 0%, #315cff 100%);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+}
+
+.feature-card.is-active.is-figures {
+  border-color: rgba(167, 139, 250, 0.65);
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(49, 92, 255, 0.2));
+  box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.22), 0 12px 30px rgba(124, 58, 237, 0.18);
+}
+
+.fig-eyebrow-badge {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  color: #c4b5fd;
+  padding: 6px 14px;
+  font-size: 0.76rem;
+  margin-bottom: 14px;
+  display: inline-flex;
+}
+
+.fig-accent-icon {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(49, 92, 255, 0.24)) !important;
+  border-color: rgba(167, 139, 250, 0.4) !important;
+  color: #c4b5fd !important;
+}
+
+.fig-selector-card {
+  background: rgba(9, 14, 33, 0.58);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fig-selector-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fig-selector-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.fig-selector-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fig-selected-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  color: #ddd6fe;
+}
+
+.fig-tools-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.fig-custom-add {
+  flex: 1.3;
+  min-width: 280px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fig-custom-add input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(9, 14, 33, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.fig-custom-add input:focus {
+  border-color: rgba(167, 139, 250, 0.7);
+}
+
+.fig-add-btn {
+  padding: 9px 14px !important;
+  font-size: 0.82rem !important;
+  white-space: nowrap;
+}
+
+.fig-custom-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fig-custom-chips-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.fig-custom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #ede9fe;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.fig-custom-chip button {
+  background: transparent;
+  border: none;
+  color: #c4b5fd;
+  cursor: pointer;
+  display: inline-flex;
+  padding: 0;
+}
+
+.fig-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 12px;
+}
+
+.fig-category-box {
+  background: rgba(15, 23, 52, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fig-category-title {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.fig-checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fig-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fig-checkbox-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+.fig-checkbox-item.is-checked {
+  background: rgba(124, 58, 237, 0.15);
+  color: #ffffff;
+}
+
+.fig-checkbox-item input {
+  accent-color: #8b5cf6;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.fig-checkbox-label {
+  flex: 1;
+}
+
+.fig-derived-hint {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.fig-extract-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fig-extract-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-width: 680px;
+}
+
+.fig-view-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(15, 23, 52, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fig-view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fig-view-toggle button.is-active {
+  background: #315cff;
+  color: #ffffff;
+}
+
+.fig-company-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fig-company-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(9, 14, 33, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fig-company-tab.is-active {
+  border-color: rgba(167, 139, 250, 0.65);
+  background: rgba(124, 58, 237, 0.22);
+  color: #ffffff;
+}
+
+.fig-row-calc td {
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.fig-row-missing td {
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.fig-missing-cell {
+  color: #94a3b8 !important;
+  font-style: italic;
+  font-family: var(--font-sans) !important;
+  font-size: 0.8rem;
+}
+
+.fig-formula-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: #7dd3fc;
+}
+
+.fig-matched-sub {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.fig-tag-custom {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(139, 92, 246, 0.22);
+  color: #ddd6fe;
+  text-transform: uppercase;
+}
+
+.fig-status-tag {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.fig-status-tag.found {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.fig-status-tag.calculated {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+.fig-status-tag.review {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+}
+
+.fig-status-tag.not_found {
+  background: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+.fig-source-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fig-source-text {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.fig-source-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.fig-alt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fcd34d;
+  cursor: pointer;
+}
+
+.fig-candidates-row td {
+  background: rgba(15, 23, 52, 0.7) !important;
+  padding: 10px 18px !important;
+}
+
+.fig-candidates-box {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fig-candidates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fig-candidate-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+}

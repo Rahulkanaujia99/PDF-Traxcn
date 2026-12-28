@@ -20,6 +20,7 @@ from pdf_processor import PDFProcessor
 from sample_generator import create_sample_tracxn_pdf
 from supabase_service import supabase_service
 from financial_routes import router as financial_router
+from figures_routes import router as figures_router
 
 app = FastAPI(
     title="PDF Disclaimer Cleaner API",
@@ -29,6 +30,8 @@ app = FastAPI(
 
 # Mount independent Financial Extractor endpoints (/api/financial/*)
 app.include_router(financial_router)
+# Mount independent Figures Extractor endpoints (/api/figures/*)
+app.include_router(figures_router)
 
 # Enable CORS for Vite frontend
 app.add_middleware(

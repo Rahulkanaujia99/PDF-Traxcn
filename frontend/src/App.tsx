@@ -14,18 +14,20 @@ import { AnimatedUploadButton } from './components/AnimatedUploadButton';
 import type { ButtonUploadState } from './components/AnimatedUploadButton';
 import { FeatureNavMenu } from './components/FeatureNavMenu';
 import { FinancialExtractorPage } from './components/FinancialExtractorPage';
+import { FiguresExtractorPage } from './components/FiguresExtractorPage';
 import { API_BASE } from './config';
 
-type PageType = 'home' | 'process' | 'documents' | 'financial';
+type PageType = 'home' | 'process' | 'documents' | 'financial' | 'figures';
 
 export const App: React.FC = () => {
   const [activePage, setActivePage] = useState<PageType>(() => {
     const hash = window.location.hash.replace('#', '');
-    if (hash === 'process' || hash === 'documents' || hash === 'financial') return hash;
+    if (hash === 'process' || hash === 'documents' || hash === 'financial' || hash === 'figures') return hash;
     return 'home';
   });
   const [isFeatureMenuOpen, setIsFeatureMenuOpen] = useState<boolean>(false);
   const [financialFilesCount, setFinancialFilesCount] = useState<number>(0);
+  const [figuresFilesCount, setFiguresFilesCount] = useState<number>(0);
 
   const [files, setFiles] = useState<FileRecord[]>([]);
   const [stagedFiles, setStagedFiles] = useState<File[]>([]);
@@ -51,7 +53,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
-      if (hash === 'process' || hash === 'documents' || hash === 'home' || hash === 'financial') {
+      if (hash === 'process' || hash === 'documents' || hash === 'home' || hash === 'financial' || hash === 'figures') {
         setActivePage(hash as PageType);
       }
     };
@@ -116,6 +118,14 @@ export const App: React.FC = () => {
       .then((data) => {
         if (data && Array.isArray(data.files)) {
           setFinancialFilesCount(data.files.length);
+        }
+      })
+      .catch(() => {});
+    fetch(`${API_BASE}/api/figures/files`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.files)) {
+          setFiguresFilesCount(data.files.length);
         }
       })
       .catch(() => {});
@@ -520,15 +530,23 @@ export const App: React.FC = () => {
 
         {/* Center Pill Navigation (Image 2 Inspiration: Home, Process, Show Documents) */}
         <nav className="nav-pill-container">
-          {activePage === 'financial' ? (
+          {activePage === 'financial' || activePage === 'figures' ? (
             <>
               <button
                 type="button"
                 onClick={() => navigateTo('financial')}
-                className="nav-pill-item active"
+                className={`nav-pill-item ${activePage === 'financial' ? 'active' : ''}`}
               >
                 Financial Extractor
                 {financialFilesCount > 0 && <span className="nav-counter">{financialFilesCount}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('figures')}
+                className={`nav-pill-item ${activePage === 'figures' ? 'active' : ''}`}
+              >
+                Figures Extractor
+                {figuresFilesCount > 0 && <span className="nav-counter">{figuresFilesCount}</span>}
               </button>
               <button
                 type="button"
@@ -585,9 +603,12 @@ export const App: React.FC = () => {
             isOpen={isFeatureMenuOpen}
             onToggle={() => setIsFeatureMenuOpen((prev) => !prev)}
             onClose={() => setIsFeatureMenuOpen(false)}
-            activeFeature={activePage === 'financial' ? 'financial' : 'traxcn'}
-            onSelectFeature={(feature) => navigateTo(feature === 'financial' ? 'financial' : 'home')}
+            activeFeature={activePage === 'financial' ? 'financial' : activePage === 'figures' ? 'figures' : 'traxcn'}
+            onSelectFeature={(feature) =>
+              navigateTo(feature === 'financial' ? 'financial' : feature === 'figures' ? 'figures' : 'home')
+            }
             financialCount={financialFilesCount}
+            figuresCount={figuresFilesCount}
             traxcnCount={totalFiles}
           />
         </div>
@@ -1163,6 +1184,11 @@ export const App: React.FC = () => {
       {/* PAGE D: FINANCIAL EXTRACTOR (Independent Module) */}
       {activePage === 'financial' && (
         <FinancialExtractorPage onFilesCountChange={setFinancialFilesCount} />
+      )}
+
+      {/* PAGE E: FIGURES EXTRACTOR (Independent Module) */}
+      {activePage === 'figures' && (
+        <FiguresExtractorPage onFilesCountChange={setFiguresFilesCount} />
       )}
 
       {/* QA Validation Modal */}
