@@ -528,36 +528,9 @@ export const App: React.FC = () => {
           </div>
         </div>
 
-        {/* Center Pill Navigation (Image 2 Inspiration: Home, Process, Show Documents) */}
+        {/* Center Pill Navigation */}
         <nav className="nav-pill-container">
-          {activePage === 'financial' || activePage === 'figures' ? (
-            <>
-              <button
-                type="button"
-                onClick={() => navigateTo('financial')}
-                className={`nav-pill-item ${activePage === 'financial' ? 'active' : ''}`}
-              >
-                Financial Extractor
-                {financialFilesCount > 0 && <span className="nav-counter">{financialFilesCount}</span>}
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('figures')}
-                className={`nav-pill-item ${activePage === 'figures' ? 'active' : ''}`}
-              >
-                Figures Extractor
-                {figuresFilesCount > 0 && <span className="nav-counter">{figuresFilesCount}</span>}
-              </button>
-              <button
-                type="button"
-                onClick={() => navigateTo('home')}
-                className="nav-pill-item"
-              >
-                Traxcn Text Removal
-                {totalFiles > 0 && <span className="nav-counter">{totalFiles}</span>}
-              </button>
-            </>
-          ) : (
+          {activePage === 'process' || activePage === 'documents' || (activePage === 'home' && totalFiles > 0) ? (
             <>
               <button
                 type="button"
@@ -581,6 +554,33 @@ export const App: React.FC = () => {
               >
                 Show Documents
                 {convertedFiles.length > 0 && <span className="nav-counter">{convertedFiles.length}</span>}
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => navigateTo('home')}
+                className={`nav-pill-item ${activePage === 'home' ? 'active' : ''}`}
+              >
+                Traxcn Text Removal
+                {totalFiles > 0 && <span className="nav-counter">{totalFiles}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('financial')}
+                className={`nav-pill-item ${activePage === 'financial' ? 'active' : ''}`}
+              >
+                Tabular Extractor
+                {financialFilesCount > 0 && <span className="nav-counter">{financialFilesCount}</span>}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('figures')}
+                className={`nav-pill-item ${activePage === 'figures' ? 'active' : ''}`}
+              >
+                Figures Extractor
+                {figuresFilesCount > 0 && <span className="nav-counter">{figuresFilesCount}</span>}
               </button>
             </>
           )}

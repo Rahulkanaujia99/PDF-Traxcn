@@ -672,7 +672,7 @@ export const FinancialExtractorPage: React.FC<FinancialExtractorPageProps> = ({
           Statement of Profit &amp; Loss • Multi-Strategy Engine
         </span>
         <h1 className="fin-page-title">
-          <span className="brand-text-animated">Financial Extractor</span>
+          <span className="brand-text-animated">Tabular Extractor</span>
         </h1>
         <p className="fin-page-subtitle">
           Upload one or multiple MCA financial report PDFs. Doclear automatically locates the

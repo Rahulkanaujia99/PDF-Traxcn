@@ -47,7 +47,7 @@ export const FeatureNavMenu: React.FC<FeatureNavMenuProps> = ({
         className={`feature-menu-trigger ${isOpen ? 'is-open' : ''}`}
         aria-label="Open Doclear feature navigation menu"
         aria-expanded={isOpen}
-        title="Switch between Financial Extractor, Figures Extractor, and Traxcn Text Removal"
+        title="Switch between Tabular Extractor, Figures Extractor, and Traxcn Text Removal"
       >
         <LayoutGrid size={15} className="feature-menu-trigger-icon" />
         <span className="feature-menu-trigger-label">Features</span>
@@ -91,7 +91,7 @@ export const FeatureNavMenu: React.FC<FeatureNavMenuProps> = ({
         </p>
 
         <nav className="feature-drawer-list">
-          {/* 1. Financial Extractor */}
+          {/* 1. Tabular Extractor */}
           <button
             type="button"
             onClick={() => handleSelect('financial')}
@@ -113,7 +113,7 @@ export const FeatureNavMenu: React.FC<FeatureNavMenuProps> = ({
 
             <div className="feature-card-body">
               <div className="feature-card-title-row">
-                <h3>Financial Extractor</h3>
+                <h3>Tabular Extractor</h3>
                 <ArrowUpRight size={16} className="feature-card-arrow" />
               </div>
               <p>
